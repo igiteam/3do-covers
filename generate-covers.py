@@ -9,7 +9,7 @@ import json
 import os
 
 # Configuration
-JSON_FILE = "3do_games_4do.json"
+JSON_FILE = "3dogames.json"
 OUTPUT_HTML = "index.html"
 PLACEHOLDER_IMAGE = "https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
 RAW_BASE_URL = "https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers"
