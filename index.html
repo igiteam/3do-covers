@@ -3,38 +3,53 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3DO Games Collection</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a1a">
+  <meta name="description" content="Browse and search 97 3DO game covers with instant filtering, zoom, and saved scroll position.">
+  <title>3DO Games Collection - 97 Games</title>
 
   <link rel="icon" href="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/3do_logo.jpg" type="image/png">
   <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/3do_logo.jpg" sizes="180x180">
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/3do_logo.jpg" sizes="192x192">
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/3do_logo.jpg" sizes="512x512">
   <meta itemprop="name" content="3DO Games Collection">
-  <meta property="og:title" content="3DO Games Collection">
+  <meta property="og:title" content="3DO Games Collection - 97 Games">
+  <meta property="og:description" content="Browse and search 97 3DO game covers with instant filtering, zoom, and saved scroll position.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/3do_logo.jpg">
   <meta property="og:url" content="">
   <meta property="og:type" content="website">
-  <meta name="twitter:title" content="3DO Games Collection">
+  <meta name="twitter:title" content="3DO Games Collection - 97 Games">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/3do_logo.jpg" sizes="180x180">
 
   <style>
-    body {
+    :root {
+      --zoom: 1;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
       background-color: #1a1a1a;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      margin: 4px 20px;
-      padding: 0;
+      margin: 0;
+      padding: 4px 14px calc(64px + env(safe-area-inset-bottom, 0px)) 14px;
+      overflow-x: hidden;
     }
 
     #results {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(calc(200px * var(--zoom)), 1fr));
+      gap: calc(10px * var(--zoom));
       max-width: 1400px;
-      margin: 0 auto;
+      margin: 4px auto 0;
       background-color: #1a1a1a;
-      margin-top: 4px;
-      z-index: 1000;
+      position: relative;
+      z-index: 1;
     }
 
     .title-card {
@@ -45,7 +60,7 @@
     }
 
     .title-card:hover {
-      transform: scale(1.05);
+      transform: scale(1.04);
       z-index: 10;
     }
 
@@ -53,6 +68,7 @@
       display: block;
       text-decoration: none;
       color: inherit;
+      min-width: 0;
     }
 
     .title-card-container {
@@ -72,15 +88,17 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: opacity 0.3s;
+      display: block;
+      transition: opacity 0.25s;
+    }
+
+    .title-card-image-container img.error {
+      opacity: 0.25;
     }
 
     .title-card-image-container .fallback-title {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -88,8 +106,8 @@
       padding: 10px;
       box-sizing: border-box;
       background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
-      color: #888;
-      font-size: 14px;
+      color: #ddd;
+      font-size: clamp(11px, calc(13px * var(--zoom)), 17px);
       font-weight: 500;
       word-break: break-word;
       border: 1px solid #333;
@@ -104,7 +122,7 @@
     .card-body {
       flex: 1 1 auto;
       min-height: 1px;
-      padding: 0.5rem 1.25rem !important;
+      padding: calc(0.45rem * var(--zoom)) calc(0.75rem * var(--zoom)) !important;
     }
 
     .text-center {
@@ -122,34 +140,36 @@
     }
 
     small {
-      font-size: 80%;
+      font-size: clamp(10px, calc(12px * var(--zoom)), 15px);
     }
 
     /* Search container */
     #saved-search-container {
       position: sticky;
       top: 0;
-      z-index: 10000;
+      z-index: 1000;
       background-color: #1a1a1a;
-      margin-left: auto;
-      margin-right: auto;
-      margin: 8px 0px;
+      margin: 8px auto;
+      padding: 4px 0;
     }
 
     #saved-search-input {
       padding: 10px;
-      width: calc(100% - 20px);
+      width: 100%;
+      min-width: 0;
       border: 1px solid #555;
       border-radius: 4px;
       background: #444;
       color: white;
       flex: 1;
+      font-size: 16px;
     }
 
     .search-row {
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .icon {
@@ -157,6 +177,7 @@
       height: 34px;
       border-radius: 4px;
       object-fit: cover;
+      flex-shrink: 0;
     }
 
     #saved-search-input::placeholder {
@@ -171,12 +192,104 @@
     }
 
     /* Hide classes */
-    .hidden-game {
+    .hidden-game,
+    .title-card-link.hidden-game {
       display: none !important;
     }
 
-    .title-card-link.hidden-game {
-      display: none !important;
+    /* Fixed Bottom Bar: Zoom on left, Go to Top on right (no extra searchbar) */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      min-height: calc(46px + env(safe-area-inset-bottom, 0px));
+      padding: 6px 14px calc(6px + env(safe-area-inset-bottom, 0px)) 14px;
+      z-index: 10001;
+      background: rgba(20, 20, 20, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bottom-zoom {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .zoom-icon {
+      color: #bbb;
+      font-size: 12px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    #zoom-slider {
+      width: 120px;
+      min-width: 0;
+      height: 4px;
+      cursor: pointer;
+      accent-color: #42991b;
+    }
+
+    #zoom-value {
+      color: #e6e6e6;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      min-width: 40px;
+      flex-shrink: 0;
+    }
+
+    #scroll-top {
+      background: #42991b;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      height: 30px;
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: background-color 0.2s, transform 0.15s;
+    }
+
+    #scroll-top:hover {
+      background: #357a15;
+      transform: translateY(-1px);
+    }
+
+    #scroll-top:active {
+      transform: scale(0.96);
+    }
+
+    @media (max-width: 560px) {
+      html, body {
+        padding: 4px 8px calc(62px + env(safe-area-inset-bottom, 0px)) 8px;
+      }
+      #zoom-slider {
+        width: 84px;
+      }
+      #zoom-value {
+        font-size: 11px;
+        min-width: 34px;
+      }
+      #scroll-top {
+        padding: 0 10px;
+        font-size: 12px;
+      }
     }
   </style>
 </head>
@@ -185,11 +298,11 @@
   <div id="saved-search-container">
     <div class="search-row">
       <img src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/3do_logo.jpg" class="icon" alt="3DO logo">
-      <input type="text" id="saved-search-input" placeholder="Search 97 games... (Press '/' to focus)">
-      <a href="https://emulation.gametechwiki.com/index.php/4DO" target="_blank">
+      <input type="text" id="saved-search-input" placeholder="Search 97 games... (Press '/' to focus)" autocomplete="off">
+      <a href="https://emulation.gametechwiki.com/index.php/4DO" target="_blank" rel="noopener noreferrer">
         <img src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/3do_controller.png" class="icon" alt="3DO">
       </a>
-      <a href="https://igiteam.github.io/3domagazines" target="_blank">
+      <a href="https://igiteam.github.io/3domagazines" target="_blank" rel="noopener noreferrer">
         <img src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/3do_magazine.png" class="icon" alt="3DO Magazine">
       </a>
     </div>
@@ -201,18 +314,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="20th Century Almanac" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_20thcenturyalmanac_au.png"
                   loading="lazy"
+                  decoding="async"
                   title="20th Century Almanac"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -226,18 +345,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="3DO Interactive Sampler CD" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_3dointeractivesamplercd.png"
                   loading="lazy"
+                  decoding="async"
                   title="3DO Interactive Sampler CD"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -251,18 +376,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Autobahn Tokio" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_autobahntokio_jp.png"
                   loading="lazy"
+                  decoding="async"
                   title="Autobahn Tokio"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -276,18 +407,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Battle Chess" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_battlechess_2.png"
                   loading="lazy"
+                  decoding="async"
                   title="Battle Chess"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -301,18 +438,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Blade Force" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_bladeforce.png"
                   loading="lazy"
+                  decoding="async"
                   title="Blade Force"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -326,18 +469,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Brain Dead" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_braindead.png"
                   loading="lazy"
+                  decoding="async"
                   title="Brain Dead"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -351,18 +500,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Burning Soldier" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_burningsoldier_au.png"
                   loading="lazy"
+                  decoding="async"
                   title="Burning Soldier"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -376,18 +531,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Bust-A-Move" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_bustamove_jp.png"
                   loading="lazy"
+                  decoding="async"
                   title="Bust-A-Move"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -401,18 +562,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Carrier Fortress at Sea" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_carrierfortressatsea.png"
                   loading="lazy"
+                  decoding="async"
                   title="Carrier Fortress at Sea"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -426,18 +593,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Corpse Killer" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_corpsekiller_au.png"
                   loading="lazy"
+                  decoding="async"
                   title="Corpse Killer"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -451,18 +624,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Creature Shock" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_creatureshock.png"
                   loading="lazy"
+                  decoding="async"
                   title="Creature Shock"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -476,18 +655,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Cyberia" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_cyberia.png"
                   loading="lazy"
+                  decoding="async"
                   title="Cyberia"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -501,18 +686,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="D" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_d.png"
                   loading="lazy"
+                  decoding="async"
                   title="D"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -526,18 +717,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Deathkeep" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_deathkeep.png"
                   loading="lazy"
+                  decoding="async"
                   title="Deathkeep"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -551,18 +748,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Demolition Man" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_demolitionman_au.png"
                   loading="lazy"
+                  decoding="async"
                   title="Demolition Man"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -576,18 +779,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Dennis Miller" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_dennismiller.png"
                   loading="lazy"
+                  decoding="async"
                   title="Dennis Miller"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -601,18 +810,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Doom" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_doom.png"
                   loading="lazy"
+                  decoding="async"
                   title="Doom"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -626,18 +841,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Dragon's Lair" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_dragonslair.png"
                   loading="lazy"
+                  decoding="async"
                   title="Dragon's Lair"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -651,18 +872,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Fatty Bear's Birthday Surprise" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_fattybearsbirthdayssurprise_jp.png"
                   loading="lazy"
+                  decoding="async"
                   title="Fatty Bear's Birthday Surprise"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -676,18 +903,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Fatty Bear's Fun Pack" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_fattybearsfunpack_jp.png"
                   loading="lazy"
+                  decoding="async"
                   title="Fatty Bear's Fun Pack"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -701,18 +934,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="FIFA International Soccer" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_fifainternationalsoccer_au.png"
                   loading="lazy"
+                  decoding="async"
                   title="FIFA International Soccer"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -726,18 +965,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Flying Nightmares" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_flyingnightmares.png"
                   loading="lazy"
+                  decoding="async"
                   title="Flying Nightmares"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -751,18 +996,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Foes of Ali" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_foesofali_au.png"
                   loading="lazy"
+                  decoding="async"
                   title="Foes of Ali"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -776,18 +1027,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Gex" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_gex.png"
                   loading="lazy"
+                  decoding="async"
                   title="Gex"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -801,18 +1058,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Hell" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_hell.png"
                   loading="lazy"
+                  decoding="async"
                   title="Hell"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -826,18 +1089,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Icebreaker" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_icebreaker.png"
                   loading="lazy"
+                  decoding="async"
                   title="Icebreaker"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -851,18 +1120,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Immercenary" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_immercenary.png"
                   loading="lazy"
+                  decoding="async"
                   title="Immercenary"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -876,18 +1151,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Interplay 3DO Buffet" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_interplay3dobuffet.png"
                   loading="lazy"
+                  decoding="async"
                   title="Interplay 3DO Buffet"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -901,18 +1182,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Jammit" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_jammit.png"
                   loading="lazy"
+                  decoding="async"
                   title="Jammit"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -926,18 +1213,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="John Madden Football" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_johnmaddenfootball_au.png"
                   loading="lazy"
+                  decoding="async"
                   title="John Madden Football"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -951,18 +1244,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Jurassic Park Interactive" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_jurassicparkinteractive.png"
                   loading="lazy"
+                  decoding="async"
                   title="Jurassic Park Interactive"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -976,18 +1275,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Killing Time" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_killingtime.png"
                   loading="lazy"
+                  decoding="async"
                   title="Killing Time"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1001,18 +1306,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Kingdom: The Far Reaches" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_kingdomthefarreaches.png"
                   loading="lazy"
+                  decoding="async"
                   title="Kingdom: The Far Reaches"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1026,18 +1337,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Mad Dog II: The Lost Gold" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_maddog2.png"
                   loading="lazy"
+                  decoding="async"
                   title="Mad Dog II: The Lost Gold"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1051,18 +1368,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Mad Dog McCree" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_maddogmccree.png"
                   loading="lazy"
+                  decoding="async"
                   title="Mad Dog McCree"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1076,18 +1399,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Microcosm" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_microcosm_au.png"
                   loading="lazy"
+                  decoding="async"
                   title="Microcosm"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1101,18 +1430,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Myst" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_myst.png"
                   loading="lazy"
+                  decoding="async"
                   title="Myst"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1126,18 +1461,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Night Trap" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_nighttrap.png"
                   loading="lazy"
+                  decoding="async"
                   title="Night Trap"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1151,18 +1492,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Novastorm" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_novastorm.png"
                   loading="lazy"
+                  decoding="async"
                   title="Novastorm"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1176,18 +1523,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Off-World Interceptor" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_offworldinterceptor.png"
                   loading="lazy"
+                  decoding="async"
                   title="Off-World Interceptor"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1201,18 +1554,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Out of This World" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_outofthisworld.png"
                   loading="lazy"
+                  decoding="async"
                   title="Out of This World"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1226,18 +1585,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Paddock Note '95" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_paddocknote95_jp.png"
                   loading="lazy"
+                  decoding="async"
                   title="Paddock Note '95"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1251,18 +1616,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Panasonic Sampler CD" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_panasonicsamplercd.png"
                   loading="lazy"
+                  decoding="async"
                   title="Panasonic Sampler CD"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1276,18 +1647,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Pebble Beach Golf Links" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_pebblebeachgolflinks_au.png"
                   loading="lazy"
+                  decoding="async"
                   title="Pebble Beach Golf Links"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1301,18 +1678,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Phoenix 3" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_phoenix3.png"
                   loading="lazy"
+                  decoding="async"
                   title="Phoenix 3"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1326,18 +1709,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Plumbers Don't Wear Ties" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_plumbersdontwearties_au.png"
                   loading="lazy"
+                  decoding="async"
                   title="Plumbers Don't Wear Ties"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1351,18 +1740,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Primal Rage" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_primalrage.png"
                   loading="lazy"
+                  decoding="async"
                   title="Primal Rage"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1376,18 +1771,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Psychic Detective" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_psychicdetective.png"
                   loading="lazy"
+                  decoding="async"
                   title="Psychic Detective"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1401,18 +1802,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Putt-Putt Joins the Parade" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_puttputtjoinstheperade_jp.png"
                   loading="lazy"
+                  decoding="async"
                   title="Putt-Putt Joins the Parade"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1426,18 +1833,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Putt-Putt's Fun Pack" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_puttputtsfunpack_jp.png"
                   loading="lazy"
+                  decoding="async"
                   title="Putt-Putt's Fun Pack"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1451,18 +1864,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Quarantine" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_quarentine_jp.png"
                   loading="lazy"
+                  decoding="async"
                   title="Quarantine"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1476,18 +1895,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Quarterback Attack" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_quarterbackattack.png"
                   loading="lazy"
+                  decoding="async"
                   title="Quarterback Attack"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1501,18 +1926,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Return Fire" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_returnfire_jp.png"
                   loading="lazy"
+                  decoding="async"
                   title="Return Fire"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1526,18 +1957,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Road Rash" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_roadrash_au.png"
                   loading="lazy"
+                  decoding="async"
                   title="Road Rash"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1551,18 +1988,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Robinson's Requiem" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_robinsonsrequiem_au.png"
                   loading="lazy"
+                  decoding="async"
                   title="Robinson's Requiem"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1576,18 +2019,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Samurai Shodown" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_samuraishodown_back.png"
                   loading="lazy"
+                  decoding="async"
                   title="Samurai Shodown"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1601,18 +2050,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Sewer Shark" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_sewershark.png"
                   loading="lazy"
+                  decoding="async"
                   title="Sewer Shark"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1626,18 +2081,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Shockwave" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_shockwave_au.png"
                   loading="lazy"
+                  decoding="async"
                   title="Shockwave"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1651,18 +2112,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Shockwave 2" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_shockwave2.png"
                   loading="lazy"
+                  decoding="async"
                   title="Shockwave 2"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1676,18 +2143,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Shockwave: Operation Jumpgate" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_shockwaveoperationjumpgate.png"
                   loading="lazy"
+                  decoding="async"
                   title="Shockwave: Operation Jumpgate"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1701,18 +2174,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Slam 'N Jam '95" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_slamnjam95_2.png"
                   loading="lazy"
+                  decoding="async"
                   title="Slam 'N Jam '95"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1726,18 +2205,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Slayer" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_slayer.png"
                   loading="lazy"
+                  decoding="async"
                   title="Slayer"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1751,18 +2236,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Snow Job" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_snowjob.png"
                   loading="lazy"
+                  decoding="async"
                   title="Snow Job"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1776,18 +2267,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Space Ace" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_spaceace.png"
                   loading="lazy"
+                  decoding="async"
                   title="Space Ace"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1801,18 +2298,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Space Hulk" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_spacehulk_au.png"
                   loading="lazy"
+                  decoding="async"
                   title="Space Hulk"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1826,18 +2329,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Space Pirates" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_spacepirates.png"
                   loading="lazy"
+                  decoding="async"
                   title="Space Pirates"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1851,18 +2360,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Star Control 2" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_starcontrol2.png"
                   loading="lazy"
+                  decoding="async"
                   title="Star Control 2"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1876,18 +2391,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Star Wars Rebel Assault" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_starwarsrebelassault_2.png"
                   loading="lazy"
+                  decoding="async"
                   title="Star Wars Rebel Assault"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1901,18 +2422,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Starblade" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_starblade_jp.png"
                   loading="lazy"
+                  decoding="async"
                   title="Starblade"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1926,18 +2453,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Stellar 7: Draxon's Revenge" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_stellar7draxonsrevenge.png"
                   loading="lazy"
+                  decoding="async"
                   title="Stellar 7: Draxon's Revenge"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1951,18 +2484,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Strahl" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_strahl.png"
                   loading="lazy"
+                  decoding="async"
                   title="Strahl"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -1976,18 +2515,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Super Street Fighter II Turbo" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_superstreetfighter2turbo_front_au.png"
                   loading="lazy"
+                  decoding="async"
                   title="Super Street Fighter II Turbo"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2001,18 +2546,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Super Wing Commander" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_superwingcommander.png"
                   loading="lazy"
+                  decoding="async"
                   title="Super Wing Commander"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2026,18 +2577,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Supreme Warrior" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_supremewarrior.png"
                   loading="lazy"
+                  decoding="async"
                   title="Supreme Warrior"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2051,18 +2608,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Syndicate" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_syndicate.png"
                   loading="lazy"
+                  decoding="async"
                   title="Syndicate"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2076,18 +2639,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Tanjou: Debut Pure" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_tanjoudebutpure_jp.png"
                   loading="lazy"
+                  decoding="async"
                   title="Tanjou: Debut Pure"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2101,18 +2670,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="The Daedalus Encounter" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_thedaedalusencounter.png"
                   loading="lazy"
+                  decoding="async"
                   title="The Daedalus Encounter"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2126,18 +2701,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="The Horde" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_thehorde.png"
                   loading="lazy"
+                  decoding="async"
                   title="The Horde"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2151,18 +2732,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="The Incredible Machine" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_incrediblemachine.png"
                   loading="lazy"
+                  decoding="async"
                   title="The Incredible Machine"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2176,18 +2763,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="The Lost Files of Sherlock Holmes" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_thelostfilesofsherlockholmes.png"
                   loading="lazy"
+                  decoding="async"
                   title="The Lost Files of Sherlock Holmes"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2201,18 +2794,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="The Need for Speed" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_theneedforspeed.png"
                   loading="lazy"
+                  decoding="async"
                   title="The Need for Speed"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2226,18 +2825,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Theme Park" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_themepark_2.png"
                   loading="lazy"
+                  decoding="async"
                   title="Theme Park"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2251,18 +2856,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Tokio Koete Tategami" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_tokiokoetategami.png"
                   loading="lazy"
+                  decoding="async"
                   title="Tokio Koete Tategami"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2276,18 +2887,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Total Eclipse" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_totaleclipse_2.png"
                   loading="lazy"
+                  decoding="async"
                   title="Total Eclipse"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2301,18 +2918,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Toyopet Outdoor World" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_toyopetoutdoorworld_jp.png"
                   loading="lazy"
+                  decoding="async"
                   title="Toyopet Outdoor World"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2326,18 +2949,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Toyopet RV Paddock" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_toyopetrvpaddock_jp.png"
                   loading="lazy"
+                  decoding="async"
                   title="Toyopet RV Paddock"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2351,18 +2980,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Twinkle Knights" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_twinkleknights_jp.png"
                   loading="lazy"
+                  decoding="async"
                   title="Twinkle Knights"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2376,18 +3011,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Twisted" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_twisted.png"
                   loading="lazy"
+                  decoding="async"
                   title="Twisted"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2401,18 +3042,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="V-Goal Soccer '96" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_vgoalsoccer96_jp.png"
                   loading="lazy"
+                  decoding="async"
                   title="V-Goal Soccer '96"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2426,18 +3073,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Virtual Cameraman Part 1: Sawada Naomi and Jurianna" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_virtualcameramanpar1sawadanaomiandjurianna_jp.png"
                   loading="lazy"
+                  decoding="async"
                   title="Virtual Cameraman Part 1: Sawada Naomi and Jurianna"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2451,18 +3104,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Virtual Puppet Reika" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_virtualpuppetreika_jp.png"
                   loading="lazy"
+                  decoding="async"
                   title="Virtual Puppet Reika"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2476,18 +3135,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="VR Stalker" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_vrstalker.png"
                   loading="lazy"
+                  decoding="async"
                   title="VR Stalker"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2501,18 +3166,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Way of the Warrior" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_wayofthewarrior.png"
                   loading="lazy"
+                  decoding="async"
                   title="Way of the Warrior"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2526,18 +3197,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Who Shot Johnny Rock?" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_whoshotjohnnyrock_2.png"
                   loading="lazy"
+                  decoding="async"
                   title="Who Shot Johnny Rock?"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2551,18 +3228,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Wing Commander III" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_wingcommander3_7.png"
                   loading="lazy"
+                  decoding="async"
                   title="Wing Commander III"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2576,18 +3259,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Winning Post" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_winningpost_jp.png"
                   loading="lazy"
+                  decoding="async"
                   title="Winning Post"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2601,18 +3290,24 @@
         <div class="col px-1 mb-4 title-card" data-title-name="Wolfenstein 3D" data-title-status="Play">
           <a target="_blank" rel="noopener noreferrer" href="https://github.com/igiteam/3do-covers">
             <div class="mx-auto title-card-container">
-              <div class="title-card-image-container" style="position: relative;">
+              <div class="title-card-image-container">
                 <img
                   src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/main/covers/3do_wolfenstein3d.png"
                   loading="lazy"
+                  decoding="async"
                   title="Wolfenstein 3D"
                   data-fallback-src="https://raw.githubusercontent.com/igiteam/3do-covers/refs/heads/master/3do-cover-default.png"
                   onerror="
                     if (!this.dataset.fallbackApplied) {
                       this.dataset.fallbackApplied = '1';
+                      this.classList.add('error');
                       if (this.dataset.fallbackSrc && this.src !== this.dataset.fallbackSrc) {
                         this.src = this.dataset.fallbackSrc;
                       }
+                      const fb = this.parentNode.querySelector('.fallback-title');
+                      if (fb) fb.style.display = 'flex';
+                    } else {
+                      this.classList.add('error');
                       const fb = this.parentNode.querySelector('.fallback-title');
                       if (fb) fb.style.display = 'flex';
                     }
@@ -2625,9 +3320,90 @@
         </div>
   </div>
 
+  <div class="bottom-bar">
+    <div class="bottom-zoom">
+      <span class="zoom-icon" title="Smaller covers">▫</span>
+      <input type="range" id="zoom-slider" min="50" max="160" value="100" step="5" title="Card Zoom">
+      <span class="zoom-icon" title="Larger covers">◻</span>
+      <span id="zoom-value">100%</span>
+    </div>
+    <button id="scroll-top" type="button" title="Go to top">↑ Top</button>
+  </div>
+
   <script>
+    const resultsContainer = document.getElementById('results');
     const searchInput = document.getElementById('saved-search-input');
     const resultsCount = document.getElementById('saved-results-count');
+    const zoomSlider = document.getElementById('zoom-slider');
+    const zoomValueEl = document.getElementById('zoom-value');
+    const scrollTopBtn = document.getElementById('scroll-top');
+
+    const ZOOM_STORAGE_KEY = '3dogames-grid-zoom';
+    const SCROLL_STORAGE_KEY = '3dogames-scroll-y';
+
+    let currentZoom = 100;
+    let isRestoringScroll = false;
+    let scrollSaveTimer = null;
+
+    function loadSavedZoom() {
+      try {
+        const saved = localStorage.getItem(ZOOM_STORAGE_KEY);
+        if (saved && !isNaN(saved)) {
+          currentZoom = Math.min(160, Math.max(50, parseInt(saved, 10)));
+        }
+      } catch (err) {}
+      zoomSlider.value = currentZoom;
+      zoomValueEl.textContent = currentZoom + '%';
+      document.documentElement.style.setProperty('--zoom', currentZoom / 100);
+    }
+
+    function applyZoom(newZoom) {
+      currentZoom = Math.min(160, Math.max(50, parseInt(newZoom, 10) || 100));
+      document.documentElement.style.setProperty('--zoom', currentZoom / 100);
+      zoomSlider.value = currentZoom;
+      zoomValueEl.textContent = currentZoom + '%';
+      try {
+        localStorage.setItem(ZOOM_STORAGE_KEY, String(currentZoom));
+      } catch (err) {}
+    }
+
+    function saveScrollPosition() {
+      if (isRestoringScroll) return;
+      const activeSearch = String(searchInput?.value || '').trim();
+      if (activeSearch) return;
+      try {
+        const y = Math.max(0, Math.round(window.scrollY || window.pageYOffset || 0));
+        localStorage.setItem(SCROLL_STORAGE_KEY, String(y));
+      } catch (err) {}
+    }
+
+    function clearSavedScrollPosition() {
+      try {
+        localStorage.removeItem(SCROLL_STORAGE_KEY);
+      } catch (err) {}
+    }
+
+    function restoreSavedScrollPosition() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('search') && params.get('search').trim() !== '') return;
+      let savedY = 0;
+      try {
+        const raw = localStorage.getItem(SCROLL_STORAGE_KEY);
+        if (raw && !isNaN(raw)) {
+          savedY = Math.max(0, parseInt(raw, 10));
+        }
+      } catch (err) {}
+      if (savedY <= 20) return;
+
+      isRestoringScroll = true;
+      requestAnimationFrame(() => {
+        window.scrollTo(0, savedY);
+        requestAnimationFrame(() => {
+          window.scrollTo(0, savedY);
+          isRestoringScroll = false;
+        });
+      });
+    }
 
     // Convert title cards to links for search
     function wrapCardsWithLinks() {
@@ -2713,6 +3489,10 @@
 
       resultsCount.textContent =
         searchTerm ? `Found ${count} game${count !== 1 ? 's' : ''}` : '';
+
+      if (!searchTerm) {
+        restoreSavedScrollPosition();
+      }
     }
 
     function applySearchFromUrl() {
@@ -2721,12 +3501,37 @@
       if (initialSearch && initialSearch.trim() !== '') {
         searchInput.value = initialSearch;
         applySearchFilter(initialSearch, false);
+        return true;
       }
+      return false;
     }
 
     wrapCardsWithLinks();
-    setTimeout(wrapCardsWithLinks, 200);
-    applySearchFromUrl();
+    loadSavedZoom();
+    if (!applySearchFromUrl()) {
+      restoreSavedScrollPosition();
+    }
+
+    if (zoomSlider) {
+      zoomSlider.addEventListener('input', (e) => {
+        applyZoom(e.target.value);
+      });
+    }
+
+    if (scrollTopBtn) {
+      scrollTopBtn.addEventListener('click', () => {
+        clearSavedScrollPosition();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      if (isRestoringScroll) return;
+      clearTimeout(scrollSaveTimer);
+      scrollSaveTimer = setTimeout(saveScrollPosition, 120);
+    }, { passive: true });
+
+    window.addEventListener('pagehide', saveScrollPosition);
 
     // Real-time search + URL sync
     searchInput.addEventListener('input', function (e) {
